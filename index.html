@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deskline — Productivity Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  var saved = localStorage.getItem('deskline-theme');
+  if(saved === 'light' || saved === 'dark'){
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+})();
+</script>
+</head>
+<body>
+
+<div class="bg-layer" id="bgLayer"></div>
+
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">DL</span>
+      <span class="brand-name">Deskline</span>
+    </div>
+
+    <div class="clock" id="clock">
+      <div class="clock-row" id="clockTime"></div>
+      <div class="clock-date" id="clockDate"></div>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+      <span id="themeIcon">☾</span>
+    </button>
+  </header>
+
+  <main class="dashboard" id="dashboard">
+
+    <section class="widget-strip">
+      <div class="weather-card" id="weatherCard">
+        <div class="weather-top">
+          <span class="weather-eyebrow">Right now</span>
+          <span class="weather-place" id="weatherPlace">Locating you…</span>
+        </div>
+        <div class="weather-main">
+          <span class="weather-icon" id="weatherIcon">—</span>
+          <span class="weather-temp" id="weatherTemp">--°</span>
+          <span class="weather-cond" id="weatherCond">Fetching conditions</span>
+        </div>
+        <div class="weather-details" id="weatherDetails">
+          <span>Humidity — %</span>
+          <span>Wind — km/h</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-grid">
+
+      <button class="feature-card" data-feature="todo">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="card-title">Todo List</span>
+        <span class="card-preview" id="todoPreview">No tasks yet</span>
+      </button>
+
+      <button class="feature-card" data-feature="planner">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="card-title">Daily Planner</span>
+        <span class="card-preview" id="plannerPreview">Nothing scheduled</span>
+      </button>
+
+      <button class="feature-card" data-feature="goals">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <span class="card-title">Daily Goals</span>
+        <span class="card-preview" id="goalsPreview">0 of 0 complete</span>
+      </button>
+
+      <button class="feature-card" data-feature="pomodoro">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 9v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 2.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="card-title">Pomodoro Timer</span>
+        <span class="card-preview" id="pomodoroPreview">25:00 — ready</span>
+      </button>
+
+      <button class="feature-card" data-feature="motivation">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 8c0-2.2 1.8-4 4-4M7 8v3c0 1.4-.8 2.4-2 3h5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 8c0-2.2 1.8-4 4-4M17 8v3c0 1.4-.8 2.4-2 3h5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="card-title">Motivation</span>
+        <span class="card-preview" id="motivationPreview">Tap for a quote</span>
+      </button>
+
+    </section>
+  </main>
+
+  <section class="feature-stage hidden" id="featureStage">
+
+    <button class="back-btn" id="backBtn">
+      <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to dashboard
+    </button>
+
+    <section class="feature" id="feature-todo" data-feature="todo">
+      <div class="feature-head">
+        <h2>Todo List</h2>
+        <p>Everything you need to get through today</p>
+      </div>
+      <form class="todo-form" id="todoForm">
+        <input type="text" id="todoInput" placeholder="What needs to get done?" autocomplete="off">
+        <button type="submit">Add task</button>
+      </form>
+      <ul class="todo-list" id="todoList"></ul>
+    </section>
+
+    <section class="feature" id="feature-planner" data-feature="planner">
+      <div class="feature-head">
+        <h2>Daily Planner</h2>
+        <p>Block out your day, hour by hour</p>
+      </div>
+      <div class="planner-grid" id="plannerGrid"></div>
+    </section>
+
+    <section class="feature" id="feature-goals" data-feature="goals">
+      <div class="feature-head">
+        <h2>Daily Goals</h2>
+        <p id="goalsProgress">0 of 0 completed</p>
+      </div>
+      <form class="goal-form" id="goalForm">
+        <input type="text" id="goalInput" placeholder="Set a goal for today" autocomplete="off">
+        <button type="submit">Add goal</button>
+      </form>
+      <ul class="goals-list" id="goalsList"></ul>
+    </section>
+
+    <section class="feature" id="feature-pomodoro" data-feature="pomodoro">
+      <div class="feature-head">
+        <h2>Pomodoro Timer</h2>
+        <p id="pomodoroLabel">Work session</p>
+      </div>
+      <div class="pomodoro-display">
+        <span id="pomodoroTime">25:00</span>
+      </div>
+      <div class="pomodoro-controls">
+        <button id="pomodoroStart">Start</button>
+        <button id="pomodoroPause">Pause</button>
+        <button id="pomodoroReset">Reset</button>
+      </div>
+    </section>
+
+    <section class="feature" id="feature-motivation" data-feature="motivation">
+      <div class="feature-head">
+        <h2>Motivation</h2>
+        <p>A little push before you get back to it</p>
+      </div>
+      <blockquote id="quoteText">Getting a quote ready for you…</blockquote>
+      <p class="quote-author" id="quoteAuthor"></p>
+      <button id="newQuoteBtn">New quote</button>
+    </section>
+
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
